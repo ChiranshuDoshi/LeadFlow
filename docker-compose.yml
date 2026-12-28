@@ -34,5 +34,25 @@ services:
       HUBSPOT_TOKEN: ${HUBSPOT_TOKEN:-mock-hubspot-token}
     ports: ["127.0.0.1:9000:9000"]
 
+  n8n:
+    image: n8nio/n8n:3.7.6
+    environment:
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"
+      CLAY_URL: ${CLAY_URL:-http://mocks:9000/clay/enrich}
+      CLAY_API_KEY: ${CLAY_API_KEY:-mock-clay-key}
+      HUBSPOT_BASE_URL: ${HUBSPOT_BASE_URL:-http://mocks:9000/hubspot}
+      HUBSPOT_TOKEN: ${HUBSPOT_TOKEN:-mock-hubspot-token}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-http://mocks:9000/slack/webhook}
+    ports: ["127.0.0.1:5678:5678"]
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./n8n:/leadflow-n8n:ro
+    depends_on:
+      api: {condition: service_started}
+      mocks: {condition: service_started}
+
 volumes:
   pgdata:
+  n8ndata:
