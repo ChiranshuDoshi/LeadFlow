@@ -25,5 +25,14 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
 
+  mocks:
+    image: leadflow-app
+    pull_policy: never
+    command: ["uvicorn", "mocks.app:app", "--host", "0.0.0.0", "--port", "9000"]
+    environment:
+      CLAY_API_KEY: ${CLAY_API_KEY:-mock-clay-key}
+      HUBSPOT_TOKEN: ${HUBSPOT_TOKEN:-mock-hubspot-token}
+    ports: ["127.0.0.1:9000:9000"]
+
 volumes:
   pgdata:
