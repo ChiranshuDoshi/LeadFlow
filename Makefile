@@ -1,4 +1,4 @@
-.PHONY: up down reset test e2e simulate
+.PHONY: up down reset test e2e simulate dashboard
 
 up:
 	docker compose up -d --build
@@ -18,3 +18,6 @@ e2e:
 
 simulate:
 	python3 scripts/simulate_leads.py --count 300
+
+dashboard:
+	python3 scripts/dashboard_preview.py

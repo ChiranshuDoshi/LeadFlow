@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" font-family="Helvetica, Arial, sans-serif">
+<rect width="860" height="330" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="700" fill="#1f2933" text-anchor="start">LeadFlow - lead lifecycle (synthetic data)</text>
+<rect x="20" y="46" width="154" height="66" rx="6" fill="#eef3f6"/>
+<text x="32" y="68" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">Leads</text>
+<text x="32" y="98" font-size="22" font-weight="700" fill="#1f2933" text-anchor="start">300</text>
+<rect x="186" y="46" width="154" height="66" rx="6" fill="#eef3f6"/>
+<text x="198" y="68" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">Median routing</text>
+<text x="198" y="98" font-size="22" font-weight="700" fill="#1f2933" text-anchor="start">0.02 s</text>
+<rect x="352" y="46" width="154" height="66" rx="6" fill="#eef3f6"/>
+<text x="364" y="68" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">p95 routing</text>
+<text x="364" y="98" font-size="22" font-weight="700" fill="#1f2933" text-anchor="start">0.03 s</text>
+<rect x="518" y="46" width="154" height="66" rx="6" fill="#eef3f6"/>
+<text x="530" y="68" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">Enrichment match</text>
+<text x="530" y="98" font-size="22" font-weight="700" fill="#1f2933" text-anchor="start">81%</text>
+<rect x="684" y="46" width="154" height="66" rx="6" fill="#eef3f6"/>
+<text x="696" y="68" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">Conversion</text>
+<text x="696" y="98" font-size="22" font-weight="700" fill="#1f2933" text-anchor="start">17%</text>
+<text x="20" y="148" font-size="15" font-weight="600" fill="#1f2933" text-anchor="start">Conversion by source</text>
+<text x="20" y="180" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">referral</text>
+<rect x="145" y="166" width="75.3" height="18" rx="3" fill="#2f6f8f"/>
+<text x="227.285" y="180" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">36%</text>
+<text x="20" y="208" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">demo request</text>
+<rect x="145" y="194" width="48.7" height="18" rx="3" fill="#2f6f8f"/>
+<text x="200.74099999999999" y="208" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">23%</text>
+<text x="20" y="236" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">paid search</text>
+<rect x="145" y="222" width="35.6" height="18" rx="3" fill="#2f6f8f"/>
+<text x="187.595" y="236" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">17%</text>
+<text x="20" y="264" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">webinar</text>
+<rect x="145" y="250" width="15.0" height="18" rx="3" fill="#2f6f8f"/>
+<text x="166.994" y="264" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">7%</text>
+<text x="20" y="292" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">content download</text>
+<rect x="145" y="278" width="10.2" height="18" rx="3" fill="#2f6f8f"/>
+<text x="162.164" y="292" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">5%</text>
+<text x="440" y="148" font-size="15" font-weight="600" fill="#1f2933" text-anchor="start">Enrichment match rate by source</text>
+<text x="440" y="180" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">webinar</text>
+<rect x="565" y="166" width="180.0" height="18" rx="3" fill="#2f6f8f"/>
+<text x="751.991" y="180" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">86%</text>
+<text x="440" y="208" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">demo request</text>
+<rect x="565" y="194" width="172.5" height="18" rx="3" fill="#2f6f8f"/>
+<text x="744.494" y="208" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">82%</text>
+<text x="440" y="236" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">content download</text>
+<rect x="565" y="222" width="169.4" height="18" rx="3" fill="#2f6f8f"/>
+<text x="741.365" y="236" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">81%</text>
+<text x="440" y="264" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">referral</text>
+<rect x="565" y="250" width="166.4" height="18" rx="3" fill="#2f6f8f"/>
+<text x="738.425" y="264" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">79%</text>
+<text x="440" y="292" font-size="13" font-weight="400" fill="#1f2933" text-anchor="start">paid search</text>
+<rect x="565" y="278" width="160.2" height="18" rx="3" fill="#2f6f8f"/>
+<text x="732.167" y="292" font-size="12" font-weight="400" fill="#1f2933" text-anchor="start">76%</text>
+</svg>
