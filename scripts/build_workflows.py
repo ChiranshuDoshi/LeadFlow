@@ -7,6 +7,8 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "n8n" / "workflows"
 INTAKE_ID = "leadflowIntake01"
+ERROR_ID = "leadflowErrors01"
+LIFECYCLE_ID = "leadflowStage001"
 API = "http://api:8000"
 RETRY = {"retryOnFail": True, "maxTries": 3, "waitBetweenTries": 2000}
 
@@ -166,10 +168,56 @@ def intake():
         ("Already processed", "Clay enrichment", 1),
         *zip(chain, chain[1:]),
     ]
-    return workflow(INTAKE_ID, "LeadFlow - Lead intake", nodes, connect(*edges))
+    return workflow(INTAKE_ID, "LeadFlow - Lead intake", nodes, connect(*edges),
+                    {"errorWorkflow": ERROR_ID})
+
+
+def error_handler():
+    insert = node(
+        "Write error log", "postgres", 2.5,
+        {
+            "operation": "executeQuery",
+            "query": "INSERT INTO leadflow.error_log "
+                     "(workflow_name, execution_id, node_name, error_message) "
+                     "VALUES ($1, $2, $3, $4)",
+            "options": {
+                "queryReplacement": "={{ [ $json.workflow.name, String($json.execution.id), "
+                                    "$json.execution.lastNodeExecuted, "
+                                    "$json.execution.error.message ] }}"
+            },
+        },
+        220,
+        credentials={"postgres": {"id": "leadflowPostgres1",
+                                  "name": "LeadFlow Postgres (local dev)"}},
+        **RETRY,
+    )
+    alert = post(
+        "Slack alert", "={{ $env.SLACK_WEBHOOK_URL }}",
+        "={{ JSON.stringify({ text: ':rotating_light: ' + $('On workflow error').item.json.workflow.name "
+        "+ ' failed at ' + $('On workflow error').item.json.execution.lastNodeExecuted "
+        "+ ' (execution ' + $('On workflow error').item.json.execution.id + ')' }) }}",
+        440, text=True,
+    )
+    nodes = [node("On workflow error", "errorTrigger", 1, {}, 0), insert, alert]
+    return workflow(ERROR_ID, "LeadFlow - Error handler", nodes,
+                    connect(("On workflow error", "Write error log"),
+                            ("Write error log", "Slack alert")))
+
+
+def lifecycle():
+    nodes = [
+        webhook("CRM stage change", "hubspot-stage"),
+        post("Record stage", f"{API}/lifecycle", "={{ JSON.stringify($json.body) }}", 220),
+        respond("Acknowledge", 200, "={{ JSON.stringify($json) }}", 440),
+    ]
+    return workflow(LIFECYCLE_ID, "LeadFlow - Lifecycle updates", nodes,
+                    connect(("CRM stage change", "Record stage"), ("Record stage", "Acknowledge")),
+                    {"errorWorkflow": ERROR_ID})
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "lead_intake.json").write_text(json.dumps(intake(), indent=2) + "\n")
-    print("wrote lead_intake.json")
+    for filename, build in [("lead_intake.json", intake), ("error_handler.json", error_handler),
+                            ("lifecycle_updates.json", lifecycle)]:
+        (OUT / filename).write_text(json.dumps(build(), indent=2) + "\n")
+        print("wrote", filename)

@@ -14,10 +14,11 @@ wait_for_n8n() {
 }
 
 wait_for_n8n
-for file in lead_intake; do
+n8n import:credentials --input=/leadflow-n8n/credentials/postgres.json
+for file in error_handler lead_intake lifecycle_updates; do
   n8n import:workflow --input="/leadflow-n8n/workflows/${file}.json"
 done
-for id in leadflowIntake01; do
+for id in leadflowErrors01 leadflowIntake01 leadflowStage001; do
   n8n publish:workflow --id="$id"
 done
 # Webhooks register on start-up.

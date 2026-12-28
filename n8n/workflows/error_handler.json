@@ -1,0 +1,99 @@
+{
+  "id": "leadflowErrors01",
+  "name": "LeadFlow - Error handler",
+  "active": false,
+  "nodes": [
+    {
+      "id": "on-workflow-error",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "write-error-log",
+      "name": "Write error log",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO leadflow.error_log (workflow_name, execution_id, node_name, error_message) VALUES ($1, $2, $3, $4)",
+        "options": {
+          "queryReplacement": "={{ [ $json.workflow.name, String($json.execution.id), $json.execution.lastNodeExecuted, $json.execution.error.message ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "leadflowPostgres1",
+          "name": "LeadFlow Postgres (local dev)"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "slack-alert",
+      "name": "Slack alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: ':rotating_light: ' + $('On workflow error').item.json.workflow.name + ' failed at ' + $('On workflow error').item.json.execution.lastNodeExecuted + ' (execution ' + $('On workflow error').item.json.execution.id + ')' }) }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Write error log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write error log": {
+      "main": [
+        [
+          {
+            "node": "Slack alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

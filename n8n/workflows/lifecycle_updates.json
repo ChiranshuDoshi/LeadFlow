@@ -1,0 +1,92 @@
+{
+  "id": "leadflowStage001",
+  "name": "LeadFlow - Lifecycle updates",
+  "active": false,
+  "nodes": [
+    {
+      "id": "crm-stage-change",
+      "name": "CRM stage change",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hubspot-stage",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "leadflow-hubspot-stage"
+    },
+    {
+      "id": "record-stage",
+      "name": "Record stage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/lifecycle",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "acknowledge",
+      "name": "Acknowledge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "CRM stage change": {
+      "main": [
+        [
+          {
+            "node": "Record stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record stage": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "leadflowErrors01"
+  }
+}
