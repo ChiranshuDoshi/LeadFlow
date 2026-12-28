@@ -1,4 +1,4 @@
-.PHONY: up down reset test
+.PHONY: up down reset test e2e simulate
 
 up:
 	docker compose up -d --build
@@ -12,3 +12,9 @@ reset:
 
 test:
 	python -m pytest -q
+
+e2e:
+	python3 scripts/e2e_test.py
+
+simulate:
+	python3 scripts/simulate_leads.py --count 300
