@@ -16,5 +16,14 @@ services:
       interval: 3s
       retries: 20
 
+  api:
+    build: .
+    image: leadflow-app
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-leadflow}:${POSTGRES_PASSWORD:-leadflow_dev}@postgres:5432/${POSTGRES_DB:-leadflow}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
 volumes:
   pgdata:
