@@ -1,0 +1,7 @@
+{
+  "name": "LeadFlow",
+  "dataColors": ["#2f6f8f", "#d98c3f", "#5b8c5a", "#8a5a83", "#b8504b"],
+  "background": "#ffffff",
+  "foreground": "#1f2933",
+  "tableAccent": "#2f6f8f"
+}

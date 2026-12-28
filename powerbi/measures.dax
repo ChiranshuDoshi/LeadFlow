@@ -1,0 +1,19 @@
+// Add each as a measure on the Leads table.
+
+Lead Count = COUNTROWS ( Leads )
+
+Median Routing Seconds = MEDIAN ( Leads[routing_seconds] )
+
+P95 Routing Seconds = PERCENTILE.INC ( Leads[routing_seconds], 0.95 )
+
+Enrichment Match Rate =
+DIVIDE (
+    CALCULATE ( [Lead Count], Leads[enrichment_matched] = TRUE () ),
+    CALCULATE ( [Lead Count], NOT ISBLANK ( Leads[enrichment_matched] ) )
+)
+
+Converted Leads = CALCULATE ( [Lead Count], Leads[is_converted] = TRUE () )
+
+Conversion Rate = DIVIDE ( [Converted Leads], [Lead Count] )
+
+Open Errors = CALCULATE ( COUNTROWS ( Errors ), Errors[resolved] = FALSE () )
